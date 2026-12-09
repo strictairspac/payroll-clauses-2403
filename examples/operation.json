@@ -1,0 +1,9 @@
+{
+  "command": "revoke_clause",
+  "payload": {
+    "id": "NS-E-02",
+    "revision": 2,
+    "reason": "工资期临时核对"
+  },
+  "expected_generation": 1
+}
