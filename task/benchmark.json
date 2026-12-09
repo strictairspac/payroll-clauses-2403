@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-09T23:53:16+0000",
+  "requirement": "8 人并发时，预演用时的 95 分位值不超过 80 毫秒",
+  "gate": {
+    "metric": "http_sustained_batch_preview_p95_ms",
+    "limit_ms": 80.0,
+    "concurrency": 8,
+    "passed": true
+  },
+  "method": {
+    "http_sustained": "8 threads x 50 requests after 16 warmup; fresh HTTP connection per request; POST /v1/preview with the same 4 batch examples used for release",
+    "http_barrier_waves": "20 barrier waves x 8 simultaneous requests",
+    "http_default_examples": "same sustained shape with empty body (built-in DEMOS)",
+    "inprocess": "ThreadPoolExecutor(8) calling CatalogService.preview directly",
+    "percentile": "nearest-rank ceil(q*n)-1 over wall-clock seconds converted to ms"
+  },
+  "http_sustained_batch": {
+    "samples": 400,
+    "min_ms": 0.702,
+    "mean_ms": 8.241,
+    "p50_ms": 7.881,
+    "p90_ms": 13.437,
+    "p95_ms": 14.314,
+    "p99_ms": 17.199,
+    "max_ms": 18.115
+  },
+  "http_barrier_waves_batch": {
+    "samples": 160,
+    "min_ms": 2.461,
+    "mean_ms": 7.388,
+    "p50_ms": 7.45,
+    "p90_ms": 10.483,
+    "p95_ms": 11.194,
+    "p99_ms": 13.431,
+    "max_ms": 13.789
+  },
+  "http_sustained_default_demos": {
+    "samples": 400,
+    "min_ms": 1.321,
+    "mean_ms": 9.004,
+    "p50_ms": 8.325,
+    "p90_ms": 15.277,
+    "p95_ms": 17.778,
+    "p99_ms": 22.003,
+    "max_ms": 31.604
+  },
+  "inprocess_batch": {
+    "samples": 400,
+    "min_ms": 0.453,
+    "mean_ms": 6.745,
+    "p50_ms": 7.512,
+    "p90_ms": 12.071,
+    "p95_ms": 13.203,
+    "p99_ms": 15.281,
+    "max_ms": 20.099
+  },
+  "errors": {
+    "batch": [],
+    "waves": [],
+    "default": []
+  }
+}

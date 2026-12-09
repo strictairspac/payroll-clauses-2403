@@ -1,0 +1,42 @@
+{
+  "task": "东区7份夜班单整批预演 + 西区3笔交通补贴今晚补差决策",
+  "night_orders_traceable": 6,
+  "night_orders_total": 7,
+  "night_orders_excluded_pending_morning_review": [
+    "NO-E-20261209-07"
+  ],
+  "night_verified_order_ids": [
+    "NO-E-20261209-01",
+    "NO-E-20261209-02",
+    "NO-E-20261209-03",
+    "NO-E-20261209-04",
+    "NO-E-20261209-05",
+    "NO-E-20261209-06"
+  ],
+  "transport_makeup_count": 3,
+  "transport_eligible_ids": [
+    "TRX-W-202612-01",
+    "TRX-W-202612-02",
+    "TRX-W-202612-03"
+  ],
+  "transport_makeup_total_yuan": 107.25,
+  "recommendation": "publish_tonight",
+  "recommendation_zh": "建议今晚发整批协议（使用撤回补录后同一稿的新 preview 确认；旧确认已失效）",
+  "same_draft": true,
+  "draft": {
+    "high_water": 26,
+    "checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+    "preview_checksum": "4765676469a3d110c6b8ba588df6f702882d33eb2fcce7794ae413752750e0bd",
+    "published_generation": 2
+  },
+  "old_confirmation_invalidated": true,
+  "p95_preview_ms_at_8_concurrency": 14.314,
+  "p95_limit_ms": 80.0,
+  "performance_gate_passed": true,
+  "evidence": {
+    "report": "REPORT.md",
+    "result": "task/result.json",
+    "benchmark": "task/benchmark.json",
+    "db": "data/night-batch.sqlite3"
+  }
+}

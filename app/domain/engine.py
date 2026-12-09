@@ -27,7 +27,10 @@ def answer(query, records, policy, context, prior=None):
     if missing:
         return Answer([], slots, "clarification", missing).to_dict()
     clauses = select(records, slots, groups_for(policy, context["actor"]))
-    rows = [row.citation() for row in clauses[:5]]
+    citations = [clause.citation() for clause in clauses]
+    # 普通问答的答案列表只展示前 5 条；但原引文回查（重开旧链接核对身份、权限与
+    # 版次）必须覆盖全部命中且可见的版次，否则排在第 6 位的有效引文会被误判失效。
+    rows = citations[:5]
     if "citation" in query:
         citation = query["citation"]
         if not isinstance(citation, dict) or not isinstance(citation.get("id"), str):
@@ -35,7 +38,8 @@ def answer(query, records, policy, context, prior=None):
         proof = citation.get("evidence")
         if not isinstance(proof, str) or not DIGEST.fullmatch(proof):
             raise ValueError("citation evidence is not a SHA-256 value")
-        resolved = [row for row in rows if (row["id"], row["evidence"]) == (citation["id"], proof)]
+        resolved = [row for row in citations
+                    if (row["id"], row["evidence"]) == (citation["id"], proof)]
         return Answer(resolved, slots, "resolved" if resolved else "unavailable").to_dict()
     return Answer(rows, slots, "cited" if rows else "unavailable").to_dict()
 

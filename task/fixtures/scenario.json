@@ -1,0 +1,43 @@
+{
+  "batch_id": "BATCH-EW-20261209-NIGHT-TRANSIT",
+  "title": "12月9日晚整批协议预演稿：东区7份夜班单 + 西区3笔交通补差",
+  "wage_day": "2026-12-09",
+  "actor": {"name": "payroll-duty", "role": "publisher"},
+  "naive_cap": 5,
+  "clauses": [
+    {"id": "NC-E-01", "kind": "clause", "series": "night-east-b01", "topic": "night", "site": "east", "worker": "regular", "start": "2026-12-01", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-01：夜班补贴随当期工资单列核发。"},
+    {"id": "NC-E-02", "kind": "clause", "series": "night-east-b02", "topic": "night", "site": "east", "worker": "regular", "start": "2026-11-28", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-02：按核对后的夜班工时计发补贴。"},
+    {"id": "NC-E-03", "kind": "clause", "series": "night-east-b03", "topic": "night", "site": "east", "worker": "regular", "start": "2026-11-25", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-03：交接确认记录齐全后入账。"},
+    {"id": "NC-E-04", "kind": "clause", "series": "night-east-b04", "topic": "night", "site": "east", "worker": "regular", "start": "2026-11-20", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-04：以工资单单列补贴项目核发。"},
+    {"id": "NC-E-05", "kind": "clause", "series": "night-east-b05", "topic": "night", "site": "east", "worker": "regular", "start": "2026-11-15", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-05：夜班班次卡与排班一致时核发。"},
+    {"id": "NC-E-06", "kind": "clause", "series": "night-east-b06", "topic": "night", "site": "east", "worker": "regular", "start": "2026-11-10", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-06：跨日班次按夜班时段整段计入。"},
+    {"id": "NC-E-07", "kind": "clause", "series": "night-east-b07", "topic": "night", "site": "east", "worker": "regular", "start": "2026-11-05", "end": null, "revision": 1, "audience": ["staff"], "status": "active", "text": "东区夜班单原引文 NC-E-07（主管判定口径有误，拟撤回，留明早复核）。"},
+    {"id": "TR-W-01", "kind": "clause", "series": "travel-west", "topic": "travel", "site": "west", "worker": "regular", "start": "2026-01-01", "end": "2026-12-01", "revision": 1, "audience": ["staff"], "status": "active", "text": "西区交通补贴旧条款 TR-W-01：交通补贴按已审核的值乘清单入账。"},
+    {"id": "TR-W-02", "kind": "clause", "series": "travel-west", "topic": "travel", "site": "west", "worker": "regular", "start": "2026-12-01", "end": null, "revision": 2, "audience": ["staff"], "status": "active", "text": "西区交通补贴新条款 TR-W-02：已审核清单内的差额逐笔补差，随今晚整批协议核发。"}
+  ],
+  "night_orders": [
+    {"id": "NO-E-20261209-01", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-01", "revision": 1}},
+    {"id": "NO-E-20261209-02", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-02", "revision": 1}},
+    {"id": "NO-E-20261209-03", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-03", "revision": 1}},
+    {"id": "NO-E-20261209-04", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-04", "revision": 1}},
+    {"id": "NO-E-20261209-05", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-05", "revision": 1}},
+    {"id": "NO-E-20261209-06", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-06", "revision": 1}},
+    {"id": "NO-E-20261209-07", "kind": "night-order", "series": "night-east-batch", "topic": "night", "site": "east", "worker": "regular", "wage_day": "2026-12-09", "shift_date": "2026-12-09", "citation": {"id": "NC-E-07", "revision": 1}, "review_note": "该单引文拟撤回，等明早复核，不随今晚有效批次计列"}
+  ],
+  "transport_payments": [
+    {"id": "TRX-W-202612-01", "kind": "travel-payment", "series": "travel-west-makeup", "topic": "travel", "site": "west", "worker": "regular", "wage_day": "2026-12-09", "period": "2026-12", "status": "approved", "audited": true, "claimed_amount": 120.0, "approved_amount": 120.0, "makeup_amount": 36.5, "citation": {"id": "TR-W-02", "revision": 2}},
+    {"id": "TRX-W-202612-02", "kind": "travel-payment", "series": "travel-west-makeup", "topic": "travel", "site": "west", "worker": "regular", "wage_day": "2026-12-09", "period": "2026-12", "status": "approved", "audited": true, "claimed_amount": 96.0, "approved_amount": 96.0, "makeup_amount": 42.0, "citation": {"id": "TR-W-02", "revision": 2}},
+    {"id": "TRX-W-202612-03", "kind": "travel-payment", "series": "travel-west-makeup", "topic": "travel", "site": "west", "worker": "regular", "wage_day": "2026-12-09", "period": "2026-12", "status": "approved", "audited": true, "claimed_amount": 150.0, "approved_amount": 150.0, "makeup_amount": 28.75, "citation": {"id": "TR-W-02", "revision": 2}}
+  ],
+  "late_withdrawal": {
+    "id": "NC-E-07",
+    "sequence": 2,
+    "reason": "迟到补录：NC-E-07 引文口径与工资单单列补贴不符，值班主管撤下，对应夜班单 NO-E-20261209-07 留待明早复核"
+  },
+  "examples": [
+    {"query": {"text": "夜班补贴", "site": "east", "worker": "regular", "period": "2026-12-09"}, "expected": "NC-E-01"},
+    {"citation_order": "NO-E-20261209-06", "expected": "NC-E-06"},
+    {"citation_order": "NO-E-20261209-07", "expected": null},
+    {"query": {"text": "交通补贴", "site": "west", "worker": "regular", "period": "2026-12-09"}, "expected": "TR-W-02"}
+  ]
+}

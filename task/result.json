@@ -1,0 +1,794 @@
+{
+  "batch_id": "BATCH-EW-20261209-NIGHT-TRANSIT",
+  "title": "12月9日晚整批协议预演稿：东区7份夜班单 + 西区3笔交通补差",
+  "started_at": "2026-12-09T23:53:15+00:00",
+  "finished_at": "2026-12-09T23:53:15+00:00",
+  "db_path": "data/night-batch.sqlite3",
+  "wage_day": "2026-12-09",
+  "actor": {
+    "name": "payroll-duty",
+    "role": "publisher"
+  },
+  "answer": {
+    "night_orders_traceable": 6,
+    "transport_makeup_count": 3,
+    "recommendation": "publish"
+  },
+  "timeline": {
+    "seed": {
+      "created": true,
+      "generation": 1,
+      "revision": 1,
+      "checksum": "402416433a0086abdefa96e8c48b8492dbc5d9f4927aa45b7c5367596d1a0c22",
+      "high_water": 6
+    },
+    "initial_ingest": {
+      "accepted": [
+        "NC-E-01",
+        "NC-E-02",
+        "NC-E-03",
+        "NC-E-04",
+        "NC-E-05",
+        "NC-E-06",
+        "NC-E-07",
+        "TR-W-01",
+        "TR-W-02",
+        "NO-E-20261209-01",
+        "NO-E-20261209-02",
+        "NO-E-20261209-03",
+        "NO-E-20261209-04",
+        "NO-E-20261209-05",
+        "NO-E-20261209-06",
+        "NO-E-20261209-07",
+        "TRX-W-202612-01",
+        "TRX-W-202612-02",
+        "TRX-W-202612-03"
+      ],
+      "stale": [],
+      "duplicates": []
+    },
+    "draft_before_withdrawal": {
+      "high_water": 25,
+      "checksum": "8dd34894fac496e455c2634b67e37c3d757dbd6994827683905c177a62b81cd5",
+      "document_count_head": 25,
+      "withdrawn_ids": []
+    },
+    "naive_capped_rehearsal": {
+      "cap": 5,
+      "ranked_ids": [
+        "NC-E-01",
+        "NC-E-02",
+        "NC-E-03",
+        "NC-E-04",
+        "NC-E-05",
+        "NC-E-06",
+        "NC-E-07",
+        "NS-E-02"
+      ],
+      "recognized": 5,
+      "verdicts": [
+        {
+          "document_id": "NO-E-20261209-01",
+          "citation_id": "NC-E-01",
+          "rank": 1,
+          "within_top_cap": true,
+          "recognized_by_naive_rehearsal": true
+        },
+        {
+          "document_id": "NO-E-20261209-02",
+          "citation_id": "NC-E-02",
+          "rank": 2,
+          "within_top_cap": true,
+          "recognized_by_naive_rehearsal": true
+        },
+        {
+          "document_id": "NO-E-20261209-03",
+          "citation_id": "NC-E-03",
+          "rank": 3,
+          "within_top_cap": true,
+          "recognized_by_naive_rehearsal": true
+        },
+        {
+          "document_id": "NO-E-20261209-04",
+          "citation_id": "NC-E-04",
+          "rank": 4,
+          "within_top_cap": true,
+          "recognized_by_naive_rehearsal": true
+        },
+        {
+          "document_id": "NO-E-20261209-05",
+          "citation_id": "NC-E-05",
+          "rank": 5,
+          "within_top_cap": true,
+          "recognized_by_naive_rehearsal": true
+        },
+        {
+          "document_id": "NO-E-20261209-06",
+          "citation_id": "NC-E-06",
+          "rank": 6,
+          "within_top_cap": false,
+          "recognized_by_naive_rehearsal": false
+        },
+        {
+          "document_id": "NO-E-20261209-07",
+          "citation_id": "NC-E-07",
+          "rank": 7,
+          "within_top_cap": false,
+          "recognized_by_naive_rehearsal": false
+        }
+      ]
+    },
+    "root_cause": {
+      "symptom": "东区 7 单中 6 份原引文仍有效，旧预演规则只认回 5 份",
+      "location": "app/domain/engine.py answer() 原引文回查曾只在 clauses[:5] 答案切片内匹配",
+      "mechanism": "6 条同槽位有效引文按 (begin,revision,id) 排序后，NC-E-06 位列第 6，超出前 5 条切片，其 citation 校验返回 unavailable",
+      "fix": "app/domain/engine.py：普通答案仍只返回前 5 条；citation 回查改为遍历全部 select() 命中且可见的 citations",
+      "regression_test": "tests/test_batch_rehearsal.py::BatchCitationCapRegressionTests"
+    },
+    "old_preview_confirmation": {
+      "generation": 1,
+      "revision": 1,
+      "high_water": 25,
+      "checksum": "8dd34894fac496e455c2634b67e37c3d757dbd6994827683905c177a62b81cd5",
+      "preview_checksum": "05e04761d7daa776be0b9a2bc4409912e4ff81140675b583ac17f78344fdc697",
+      "report_matched": 3,
+      "report_total": 4
+    },
+    "late_withdrawal_backfill": {
+      "event": {
+        "id": "NC-E-07",
+        "sequence": 2,
+        "reason": "迟到补录：NC-E-07 引文口径与工资单单列补贴不符，值班主管撤下，对应夜班单 NO-E-20261209-07 留待明早复核"
+      },
+      "ingest_result": {
+        "accepted": [
+          "NC-E-07"
+        ],
+        "stale": [],
+        "duplicates": []
+      }
+    },
+    "old_confirmation_invalidated": {
+      "payload_coordinates": {
+        "expected_generation": 1,
+        "expected_high_water": 25,
+        "expected_checksum": "8dd34894fac496e455c2634b67e37c3d757dbd6994827683905c177a62b81cd5",
+        "expected_preview_checksum": "05e04761d7daa776be0b9a2bc4409912e4ff81140675b583ac17f78344fdc697"
+      },
+      "rejected": true,
+      "http_status": 409,
+      "body": {
+        "error": "conflict",
+        "message": "Draft changed after preview",
+        "details": {
+          "high_water": 26
+        }
+      }
+    },
+    "final_draft": {
+      "high_water": 26,
+      "checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "head_document_count": 24,
+      "withdrawn_ids": [
+        "NC-E-07"
+      ]
+    },
+    "night_rehearsal": {
+      "total": 7,
+      "verified": 6,
+      "withdrawn": 1,
+      "unverified": 0,
+      "items": [
+        {
+          "document_id": "NO-E-20261209-01",
+          "kind": "night-order",
+          "citation_id": "NC-E-01",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "873e151020333db7a36623f669b1137c815a2ce46611547de4bc5099cac73921",
+          "excerpt": "东区夜班单原引文 NC-E-01：夜班补贴随当期工资单列核发。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致"
+        },
+        {
+          "document_id": "NO-E-20261209-02",
+          "kind": "night-order",
+          "citation_id": "NC-E-02",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "9e34e3cba76e0cb1723b174382a6c04552ded8d546760887f753ad5a98fff49e",
+          "excerpt": "东区夜班单原引文 NC-E-02：按核对后的夜班工时计发补贴。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致"
+        },
+        {
+          "document_id": "NO-E-20261209-03",
+          "kind": "night-order",
+          "citation_id": "NC-E-03",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "8bd98faec4992e35badcbdf5ec28cb72a26f913168be8f224fc8ca1096fb4c78",
+          "excerpt": "东区夜班单原引文 NC-E-03：交接确认记录齐全后入账。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致"
+        },
+        {
+          "document_id": "NO-E-20261209-04",
+          "kind": "night-order",
+          "citation_id": "NC-E-04",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "3b6c7f91be31731ffbede5f978d79f7fc15b51c9574b1b14a528b794f9e40166",
+          "excerpt": "东区夜班单原引文 NC-E-04：以工资单单列补贴项目核发。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致"
+        },
+        {
+          "document_id": "NO-E-20261209-05",
+          "kind": "night-order",
+          "citation_id": "NC-E-05",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "3d1c9308f41574e675f97b4e5495a2b7122e5680b4c09e75d748eab28e37fded",
+          "excerpt": "东区夜班单原引文 NC-E-05：夜班班次卡与排班一致时核发。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致"
+        },
+        {
+          "document_id": "NO-E-20261209-06",
+          "kind": "night-order",
+          "citation_id": "NC-E-06",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "e6e36e2356e6cff5b459f52bbb2956eb3b96c539ccb9af9128a7832d72a11fdf",
+          "excerpt": "东区夜班单原引文 NC-E-06：跨日班次按夜班时段整段计入。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致"
+        },
+        {
+          "document_id": "NO-E-20261209-07",
+          "kind": "night-order",
+          "citation_id": "NC-E-07",
+          "citation_revision": 1,
+          "day": "2026-12-09",
+          "ok": false,
+          "state": "withdrawn_tombstone",
+          "checks": {},
+          "evidence": null,
+          "excerpt": null,
+          "reason": "引文记录已补录撤回（tombstone），等待明早复核，不计入有效单"
+        }
+      ]
+    },
+    "transport_rehearsal": {
+      "total": 3,
+      "eligible": 3,
+      "items": [
+        {
+          "document_id": "TRX-W-202612-01",
+          "kind": "travel-payment",
+          "citation_id": "TR-W-02",
+          "citation_revision": 2,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "f5729c57cb583d1f7b47269235aadcbdf4f8fda1279c4248dc2558a7f0af2995",
+          "excerpt": "西区交通补贴新条款 TR-W-02：已审核清单内的差额逐笔补差，随今晚整批协议核发。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致",
+          "business_checks": {
+            "site_west": true,
+            "topic_travel": true,
+            "audited": true,
+            "approved": true,
+            "positive_makeup": true
+          },
+          "makeup_amount": 36.5,
+          "eligible": true
+        },
+        {
+          "document_id": "TRX-W-202612-02",
+          "kind": "travel-payment",
+          "citation_id": "TR-W-02",
+          "citation_revision": 2,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "f5729c57cb583d1f7b47269235aadcbdf4f8fda1279c4248dc2558a7f0af2995",
+          "excerpt": "西区交通补贴新条款 TR-W-02：已审核清单内的差额逐笔补差，随今晚整批协议核发。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致",
+          "business_checks": {
+            "site_west": true,
+            "topic_travel": true,
+            "audited": true,
+            "approved": true,
+            "positive_makeup": true
+          },
+          "makeup_amount": 42.0,
+          "eligible": true
+        },
+        {
+          "document_id": "TRX-W-202612-03",
+          "kind": "travel-payment",
+          "citation_id": "TR-W-02",
+          "citation_revision": 2,
+          "day": "2026-12-09",
+          "ok": true,
+          "state": "verified",
+          "checks": {
+            "revision_match": true,
+            "evidence_match": true,
+            "period_covers": true,
+            "status_active": true,
+            "acl_visible": true,
+            "slots_match": true
+          },
+          "evidence": "f5729c57cb583d1f7b47269235aadcbdf4f8fda1279c4248dc2558a7f0af2995",
+          "excerpt": "西区交通补贴新条款 TR-W-02：已审核清单内的差额逐笔补差，随今晚整批协议核发。",
+          "reason": "原引文在同一稿内版本、证据、工资期、状态与权限全部一致",
+          "business_checks": {
+            "site_west": true,
+            "topic_travel": true,
+            "audited": true,
+            "approved": true,
+            "positive_makeup": true
+          },
+          "makeup_amount": 28.75,
+          "eligible": true
+        }
+      ]
+    },
+    "official_answer_path": {
+      "resolved_orders": 6,
+      "verdicts": [
+        {
+          "order_id": "NO-E-20261209-01",
+          "citation_id": "NC-E-01",
+          "state": "resolved",
+          "item_id": "NC-E-01"
+        },
+        {
+          "order_id": "NO-E-20261209-02",
+          "citation_id": "NC-E-02",
+          "state": "resolved",
+          "item_id": "NC-E-02"
+        },
+        {
+          "order_id": "NO-E-20261209-03",
+          "citation_id": "NC-E-03",
+          "state": "resolved",
+          "item_id": "NC-E-03"
+        },
+        {
+          "order_id": "NO-E-20261209-04",
+          "citation_id": "NC-E-04",
+          "state": "resolved",
+          "item_id": "NC-E-04"
+        },
+        {
+          "order_id": "NO-E-20261209-05",
+          "citation_id": "NC-E-05",
+          "state": "resolved",
+          "item_id": "NC-E-05"
+        },
+        {
+          "order_id": "NO-E-20261209-06",
+          "citation_id": "NC-E-06",
+          "state": "resolved",
+          "item_id": "NC-E-06"
+        },
+        {
+          "order_id": "NO-E-20261209-07",
+          "citation_id": "NC-E-07",
+          "state": "unavailable",
+          "item_id": null
+        }
+      ],
+      "nc_e_06_resolved": true,
+      "nc_e_07_unavailable": true
+    },
+    "final_preview_confirmation": {
+      "generation": 1,
+      "revision": 1,
+      "high_water": 26,
+      "checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "preview_checksum": "4765676469a3d110c6b8ba588df6f702882d33eb2fcce7794ae413752750e0bd",
+      "matched": 4,
+      "total": 4,
+      "cases": [
+        {
+          "expected": "NC-E-01",
+          "actual": "NC-E-01",
+          "pass": true
+        },
+        {
+          "expected": "NC-E-06",
+          "actual": "NC-E-06",
+          "pass": true
+        },
+        {
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "expected": "TR-W-02",
+          "actual": "TR-W-02",
+          "pass": true
+        }
+      ]
+    },
+    "same_draft_binding": {
+      "night_count_source_checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "transport_count_source_checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "preview_checksum_coordinates": {
+        "high_water": 26,
+        "checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58"
+      },
+      "coordinates_match": true,
+      "note": "夜班单数与交通笔数在同一次快照（同一 high_water/checksum）上计算，并由同稿 preview_checksum 签名绑定"
+    },
+    "publish": {
+      "generation": 2,
+      "revision": 1,
+      "parent": 1,
+      "high_water": 26,
+      "checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "reason": "publish",
+      "actor": "payroll-duty"
+    },
+    "post_publish_live": {
+      "east_top_id": "NC-E-01",
+      "east_generation": 2,
+      "east_snapshot": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "west_top_id": "TR-W-02",
+      "west_generation": 2,
+      "west_snapshot": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+      "no06_citation_state": "resolved",
+      "no06_item_id": "NC-E-06",
+      "no07_citation_state": "unavailable",
+      "no07_items": [],
+      "release_checksum_matches_draft": true,
+      "release_high_water": 26
+    },
+    "deltas_page": {
+      "changes": [
+        {
+          "change": 1,
+          "id": "NS-E-01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 2,
+          "id": "NS-E-02",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 3,
+          "id": "NS-W-01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 4,
+          "id": "TR-001",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 5,
+          "id": "NS-E-D01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 6,
+          "id": "NS-E-T01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 7,
+          "id": "NC-E-01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 8,
+          "id": "NC-E-02",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 9,
+          "id": "NC-E-03",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 10,
+          "id": "NC-E-04",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 11,
+          "id": "NC-E-05",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 12,
+          "id": "NC-E-06",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 13,
+          "id": "NC-E-07",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 14,
+          "id": "TR-W-01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 15,
+          "id": "TR-W-02",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 16,
+          "id": "NO-E-20261209-01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 17,
+          "id": "NO-E-20261209-02",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 18,
+          "id": "NO-E-20261209-03",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 19,
+          "id": "NO-E-20261209-04",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 20,
+          "id": "NO-E-20261209-05",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 21,
+          "id": "NO-E-20261209-06",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 22,
+          "id": "NO-E-20261209-07",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 23,
+          "id": "TRX-W-202612-01",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 24,
+          "id": "TRX-W-202612-02",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 25,
+          "id": "TRX-W-202612-03",
+          "sequence": 1,
+          "withdrawn": false,
+          "after_publication": false
+        },
+        {
+          "change": 26,
+          "id": "NC-E-07",
+          "sequence": 2,
+          "withdrawn": true,
+          "after_publication": false
+        }
+      ],
+      "after": 26,
+      "ceiling": 26,
+      "has_more": false,
+      "published_generation": 2
+    },
+    "audit_events": [
+      {
+        "event": 1,
+        "actor": "seed",
+        "action": "seed",
+        "generation": 1,
+        "details": {
+          "alternate_revision": 2
+        },
+        "created": "2026-12-09 23:53:15"
+      },
+      {
+        "event": 2,
+        "actor": "payroll-duty",
+        "action": "ingest",
+        "generation": 1,
+        "details": {
+          "result": {
+            "accepted": [
+              "NC-E-01",
+              "NC-E-02",
+              "NC-E-03",
+              "NC-E-04",
+              "NC-E-05",
+              "NC-E-06",
+              "NC-E-07",
+              "TR-W-01",
+              "TR-W-02",
+              "NO-E-20261209-01",
+              "NO-E-20261209-02",
+              "NO-E-20261209-03",
+              "NO-E-20261209-04",
+              "NO-E-20261209-05",
+              "NO-E-20261209-06",
+              "NO-E-20261209-07",
+              "TRX-W-202612-01",
+              "TRX-W-202612-02",
+              "TRX-W-202612-03"
+            ],
+            "duplicates": [],
+            "stale": []
+          }
+        },
+        "created": "2026-12-09 23:53:15"
+      },
+      {
+        "event": 3,
+        "actor": "payroll-duty",
+        "action": "ingest",
+        "generation": 1,
+        "details": {
+          "result": {
+            "accepted": [
+              "NC-E-07"
+            ],
+            "duplicates": [],
+            "stale": []
+          }
+        },
+        "created": "2026-12-09 23:53:15"
+      },
+      {
+        "event": 4,
+        "actor": "payroll-duty",
+        "action": "publish",
+        "generation": 2,
+        "details": {
+          "result": {
+            "actor": "payroll-duty",
+            "checksum": "2032c81c2a7e6b9ff28e3a665e5013c890ed3085707e7b48eb6aefcafd9e2b58",
+            "generation": 2,
+            "high_water": 26,
+            "parent": 1,
+            "reason": "publish",
+            "revision": 1
+          }
+        },
+        "created": "2026-12-09 23:53:15"
+      }
+    ]
+  }
+}
